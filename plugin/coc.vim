@@ -40,7 +40,6 @@ let g:coc_global_extensions = [
             \ 'coc-json',
             \ 'coc-julia',
             \ 'coc-lua',
-            \ 'coc-markdownlint',
             \ 'coc-omni',
             \ 'coc-pyright',
             \ 'coc-r-lsp',

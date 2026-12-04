@@ -472,12 +472,6 @@
     "yank.list.maxsize": 100,
     "yank.byteLengthLimit": 10240,
 
-    // coc-markdownlint
-    "markdownlint.onOpen": true,
-    "markdownlint.onSave": true,
-    "markdownlint.onChange": true,
-    "markdownlint.config": {},
-
     // coc-markdown
     "marksman.enable": true,
     "marksman.trace.server": "off",
@@ -549,14 +543,31 @@
 
     "diagnostic-languageserver.enable": true,
     "diagnostic-languageserver.debug": false,
-    "diagnostic-languageserver.linters": {},
+    "diagnostic-languageserver.linters": {
+        "markdownlint": {
+            "command": "markdownlint",
+            "args": ["--stdin"],
+            "isStderr": true,
+            "sourceName": "markdownlint",
+            "rootPatterns": [".markdownlint.json"],
+            "requiredFiles": [".markdownlint.json"],
+            "formatPattern": [
+                "^.*?:(\\d+)(?::(\\d+))? (?:error|warning) (MD\\d{3}/[A-Za-z0-9\\-/]+) (.*)$",
+                {
+                    "line": 1,
+                    "column": 2,
+                    "message": [3, ": ", 4]
+                }
+            ]
+        }
+    },
     "diagnostic-languageserver.formatters": {},
     "diagnostic-languageserver.mergeConfig": false,
     "diagnostic-languageserver.trace.server": "off",
     "diagnostic-languageserver.formatFiletypes": {},
     "diagnostic-languageserver.filetypes": {
         "vim": "vint",
-        "markdown": ["markdownlint"],
+        "markdown": "markdownlint",
         "sh":       "shellcheck",
         "zsh":      "shellcheck"
     },
@@ -1803,5 +1814,8 @@
             "trace.server": "verbose",
             "initializationOptions": {}
         }
+    },
+    "json.schemaDownload.trustedDomains": {
+      "https://vega.github.io": true
     }
 }

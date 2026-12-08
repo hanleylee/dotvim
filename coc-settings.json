@@ -1816,6 +1816,7 @@
         }
     },
     "json.schemaDownload.trustedDomains": {
-      "https://vega.github.io": true
+      "https://vega.github.io": true,
+      "https://raw.githubusercontent.com": true
     }
 }

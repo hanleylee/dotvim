@@ -34,14 +34,14 @@ command! CopyToTempTab call hl#copy_to_temp_tab()
 command! EditTemp :tab drop ~/.cache/tmp.md<CR>
 command! -bang LoadTemplate call hl#LoadTemplate("<bang>")
 command! -nargs=1 -complete=file NewTemplate call hl#NewTemplate(<q-args>)
-command! DeleteCurrentFile if delete(expand('%')) | echohl WarningMsg | echo "Fail to delete current file" | echohl None | endif
+command! RmCurrentFile if delete(expand('%')) | echohl WarningMsg | echo "Fail to delete current file" | echohl None | endif
 " 某个 pattern 出现的次数
 command! -range=% -nargs=? Count let s:view = winsaveview() | <line1>,<line2>s/<f-args>//gn|nohls | call winrestview(s:view)
 command! MatchCount call hl#util#SearchMatchCount()
 " # Command Delview (and it's abbreviation 'delview')
-command! DelView call hl#util#DeleteView()
+command! RmView call hl#util#RemoveView()
 " Lower-case user commands: http://vim.wikia.com/wiki/Replace_a_builtin_command_using_cabbrev
-cabbrev delview <C-r>=(getcmdtype()==':' && getcmdpos()==1 ? 'DelView' : 'delview')<CR>
+cabbrev rmview <C-r>=(getcmdtype()==':' && getcmdpos()==1 ? 'RmView' : 'rmview')<CR>
 "}}}
 
 " Format {{{
@@ -58,6 +58,7 @@ command! ConvertUnixUtf8 call hl#util#ConvertUnixUtf8()
 " command -range=% -bar TWS <line1>,<line2>s/\s\+$//|nohls|normal ``
 command! UnescapeJSON call hl#operate#UnescapeJSON()
 command! EscapeJSON call hl#operate#EscapeJSON()
+command! -range=% EscapeJSONString let s:view = winsaveview() | <line1>,<line2> call hl#operate#EscapeJSONString() | call winrestview(s:view)
 " }}}
 
 " Command {{{

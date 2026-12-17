@@ -71,8 +71,8 @@ function! hl#util#ShouldMakeView()
     return 1
 endfunction
 
-" Permanently delete views created by 'mkview'
-function! hl#util#DeleteView()
+" Permanently remove views created by 'mkview'
+function! hl#util#RemoveView()
     let path = fnamemodify(bufname('%'), ':p')
     " vim's odd =~ escaping for /
     let path = substitute(path, '=', '==', 'g')

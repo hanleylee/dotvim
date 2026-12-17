@@ -11,7 +11,7 @@ else
 endif
 " nmap <silent><buffer> <S-Tab> zA
 
-command! -range=% -nargs=0 -buffer RemoveComment let s:view = winsaveview() | silent! <line1>,<line2> call hl#json#RemoveComment() | call winrestview(s:view)
+command! -range=% -nargs=0 -buffer RmComment let s:view = winsaveview() | silent! <line1>,<line2> call hl#json#RemoveComment() | call winrestview(s:view)
 
 command! -range=% -nargs=0 -buffer CompactJSON  silent <line1>,<line2> !jq -c
 command! -range=% -nargs=0 -buffer MinifyJSON   silent <line1>,<line2> !jq -c

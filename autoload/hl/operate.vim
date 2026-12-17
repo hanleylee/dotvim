@@ -154,6 +154,24 @@ function! hl#operate#extract_with_string(left_str, right_str)
     call setline(line_num, final_content)
 endfunction
 
+" 把文本转义成可放进 JSON 字符串的内容, 不带两侧引号
+func! hl#operate#EscapeJSONString() range abort
+    let lines = getline(a:firstline, a:lastline)
+    let text = join(lines, "\n")
+    let map = {"\n": 'n', "\r": 'r', "\t": 't', "\b": 'b', "\f": 'f', '"': '"', '\': '\'}
+    let escaped = substitute(text, "[\001-\037\\\\\"]", '\="\\".get(map, submatch(0), printf("u%04x", char2nr(submatch(0))))', 'g')
+    if a:firstline == 1 && a:lastline == line('$')
+        let dellast = 1
+    else
+        let dellast = 0
+    endif
+    execute a:firstline . ',' . a:lastline . 'd_'
+    call append(a:firstline - 1, escaped)
+    if dellast
+        $d_
+    endif
+endfunction
+
 " 对 JSON 数据进行转义
 func! hl#operate#EscapeJSON()
     " MARK: method 1: use vim regrex
